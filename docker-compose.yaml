@@ -1,7 +1,7 @@
 services:
-  dedicated-server:
-    container_name: dedicated-server
-    image: dedicated-server:latest
+  terraria-dedicated-server:
+    container_name: terraria-dedicated-server
+    image: terraria-dedicated-server:latest
     build:
       network: host
       context: build
@@ -9,8 +9,8 @@ services:
       - sample_text="Hello World!!"
     volumes:
       - ./server-files:/home/steam/server-files
-      - ./server-data:/home/steam/SERVER_DATA
+      - ./server-data:/home/steam/.local/share/Terraria
     ports:
-      - 25565:25565
+      - 7777:7777
     stdin_open: true
     tty: true
